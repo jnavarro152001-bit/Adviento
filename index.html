@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#140910" />
+  <title>Calendario de Adviento 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #12080e;
+      --bg-mid: #1e0d17;
+      --bg-card: rgba(36, 17, 28, 0.86);
+      --bg-card-solid: #24111c;
+      --bg-soft: rgba(255, 245, 232, 0.06);
+      --gold: #e7c27d;
+      --gold-bright: #f6dca4;
+      --gold-dim: rgba(231, 194, 125, 0.28);
+      --crimson: #a8233a;
+      --crimson-bright: #d43852;
+      --pine: #1e4d3a;
+      --pine-bright: #2f7a5c;
+      --cream: #fbf4ea;
+      --muted: #cab9c0;
+      --danger: #ff6b7d;
+      --success: #6ee7b7;
+      --radius: 18px;
+      --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 20% 0%, #2d1122 0%, #160911 52%, #0c050a 100%);
+      color: var(--cream);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Snow canvas */
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+    }
+
+    /* Cover screen */
+    #coverScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 25%, rgba(168, 35, 58, 0.34), rgba(18, 8, 14, 0.96) 70%);
+      backdrop-filter: blur(8px);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+    #coverScreen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .cover-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      padding: 40px 28px 34px;
+      text-align: center;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(45, 20, 34, 0.94), rgba(22, 10, 17, 0.96));
+      border: 1px solid rgba(231, 194, 125, 0.36);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+      background: rgba(231, 194, 125, 0.12);
+      border: 1px solid rgba(231, 194, 125, 0.32);
+      margin-bottom: 18px;
+    }
+    .cover-ornament {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+      filter: drop-shadow(0 0 16px rgba(231, 194, 125, 0.45));
+    }
+    .cover-title {
+      margin: 0 0 10px;
+      font-size: clamp(2.1rem, 7vw, 2.75rem);
+      line-height: 1.08;
+      color: var(--gold-bright);
+    }
+    .cover-sub {
+      margin: 0 0 26px;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .cover-btn {
+      width: 100%;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #1c0c12;
+      background: linear-gradient(135deg, #f7dfaa 0%, #e1b262 100%);
+      box-shadow: 0 10px 28px rgba(225, 178, 98, 0.35);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .cover-btn:active { transform: scale(0.98); }
+    .cover-note {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: rgba(202, 185, 192, 0.75);
+    }
+
+    /* Main Layout */
+    #app {
+      position: relative;
+      z-index: 2;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 14px 64px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(29, 13, 22, 0.84);
+      border: 1px solid rgba(231, 194, 125, 0.22);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(168, 35, 58, 0.5), rgba(231, 194, 125, 0.22));
+      border: 1px solid rgba(231, 194, 125, 0.35);
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.1;
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .sync-dot.ok { background: var(--success); box-shadow: 0 0 8px rgba(110, 231, 183, 0.7); }
+    .sync-dot.err { background: var(--danger); }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .icon-btn {
+      height: 38px;
+      min-width: 38px;
+      padding: 0 11px;
+      border-radius: 12px;
+      border: 1px solid rgba(231, 194, 125, 0.25);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+    }
+    .icon-btn:hover { background: rgba(231, 194, 125, 0.14); border-color: rgba(231, 194, 125, 0.5); }
+
+    /* Hero header */
+    .hero {
+      text-align: center;
+      padding: 26px 12px 16px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--gold-bright);
+      line-height: 1.08;
+    }
+    .hero p {
+      margin: 8px auto 0;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* Countdown banner */
+    .countdown-card {
+      margin: 14px auto 18px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(168, 35, 58, 0.24), rgba(30, 77, 58, 0.22));
+      border: 1px solid rgba(231, 194, 125, 0.28);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .countdown-label {
+      font-size: 0.88rem;
+      color: var(--cream);
+    }
+    .countdown-label strong { color: var(--gold-bright); }
+    .countdown-timer {
+      display: flex;
+      gap: 8px;
+    }
+    .cd-unit {
+      min-width: 52px;
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(18, 8, 14, 0.6);
+      border: 1px solid rgba(231, 194, 125, 0.24);
+      text-align: center;
+    }
+    .cd-val {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .cd-lbl {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Main Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 5px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(231, 194, 125, 0.16);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 12px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(168, 35, 58, 0.72), rgba(130, 24, 44, 0.85));
+      color: var(--cream);
+      box-shadow: 0 6px 18px rgba(168, 35, 58, 0.35);
+    }
+
+    /* Calendar Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 600px) {
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+    @media (min-width: 820px) {
+      .grid { grid-template-columns: repeat(6, 1fr); }
+    }
+
+    .door {
+      position: relative;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 18px;
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(231, 194, 125, 0.24);
+      background: linear-gradient(155deg, rgba(44, 20, 34, 0.92), rgba(24, 11, 19, 0.95));
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+    .door::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 13px;
+      border: 1px dashed rgba(231, 194, 125, 0.16);
+      pointer-events: none;
+    }
+    .door.unlocked {
+      background: linear-gradient(155deg, rgba(145, 29, 51, 0.78), rgba(53, 16, 28, 0.94));
+      border-color: rgba(231, 194, 125, 0.56);
+      box-shadow: 0 10px 24px rgba(168, 35, 58, 0.28);
+    }
+    .door.unlocked:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold-bright);
+      box-shadow: 0 14px 30px rgba(231, 194, 125, 0.24);
+    }
+    .door.today {
+      background: linear-gradient(155deg, rgba(184, 41, 67, 0.92), rgba(79, 20, 36, 0.96));
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 0 24px rgba(231, 194, 125, 0.35);
+    }
+    .door.locked {
+      opacity: 0.78;
+    }
+    .door.locked:active {
+      animation: shake 0.32s ease;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .door-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--gold-bright);
+    }
+    .door.locked .door-num { color: rgba(231, 194, 125, 0.55); }
+    .door-status {
+      margin-top: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--cream);
+      opacity: 0.88;
+    }
+    .door-badges {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      display: flex;
+      gap: 3px;
+      font-size: 0.72rem;
+    }
+    .door-today-tag {
+      position: absolute;
+      bottom: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--gold-bright);
+      color: #210d14;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Memories View */
+    .memories-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .memory-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid rgba(231, 194, 125, 0.24);
+      box-shadow: var(--shadow);
+    }
+    .memory-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .memory-day-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(231, 194, 125, 0.14);
+      border: 1px solid rgba(231, 194, 125, 0.34);
+      color: var(--gold-bright);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .empty-box {
+      text-align: center;
+      padding: 40px 20px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(231, 194, 125, 0.26);
+      color: var(--muted);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(8, 3, 6, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 24px;
+      background: linear-gradient(165deg, #27111e 0%, #170a12 100%);
+      border: 1px solid rgba(231, 194, 125, 0.36);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.7);
+      padding: 22px 20px 26px;
+      position: relative;
+      animation: popIn 0.22s ease;
+    }
+    .modal.wide { max-width: 860px; }
+    .modal.narrow { max-width: 400px; text-align: center; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(231, 194, 125, 0.32);
+      background: rgba(23, 10, 18, 0.9);
+      color: var(--cream);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    /* Day Modal Content */
+    .day-header {
+      margin-bottom: 16px;
+      padding-right: 40px;
+    }
+    .day-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+    }
+    .day-title {
+      margin: 4px 0 0;
+      font-size: clamp(1.65rem, 5vw, 2.2rem);
+      color: var(--gold-bright);
+      line-height: 1.12;
+    }
+    .letter-box {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(251, 244, 234, 0.09), rgba(251, 244, 234, 0.04));
+      border: 1px solid rgba(231, 194, 125, 0.24);
+      line-height: 1.68;
+      font-size: 0.97rem;
+      color: var(--cream);
+      white-space: pre-wrap;
+      margin-bottom: 14px;
+    }
+    .activity-box {
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(30, 77, 58, 0.28);
+      border: 1px solid rgba(110, 231, 183, 0.28);
+      margin-bottom: 14px;
+    }
+    .activity-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #a7f3d0;
+      margin-bottom: 6px;
+    }
+    .activity-text {
+      margin: 0;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+    .signature-line {
+      text-align: right;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      margin: 8px 4px 16px;
+    }
+
+    /* Galleries */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+    .photo-item {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(231, 194, 125, 0.25);
+    }
+    .photo-item img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+    }
+    .photo-caption {
+      padding: 7px 9px;
+      font-size: 0.78rem;
+      color: var(--cream);
+      background: rgba(18, 8, 14, 0.8);
+      line-height: 1.35;
+    }
+    .photo-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(18, 8, 14, 0.82);
+      color: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Link CTA */
+    .link-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      color: #fff;
+      background: linear-gradient(135deg, #1db954, #168a3f);
+      box-shadow: 0 8px 20px rgba(29, 185, 84, 0.28);
+    }
+    .link-cta.youtube {
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.28);
+    }
+    .link-cta.generic {
+      background: linear-gradient(135deg, #a8233a, #7d1729);
+      box-shadow: 0 8px 20px rgba(168, 35, 58, 0.3);
+    }
+
+    /* Form Controls */
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(231, 194, 125, 0.35), transparent);
+      margin: 18px 0;
+    }
+    .sub-heading {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+    }
+    label.field-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      margin: 12px 0 6px;
+    }
+    input[type="text"], input[type="url"], input[type="password"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 13px;
+      border: 1px solid rgba(231, 194, 125, 0.26);
+      background: rgba(14, 6, 11, 0.72);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.18s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--gold-bright);
+    }
+    textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(231, 194, 125, 0.2);
+      cursor: pointer;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    .check-row input { width: 19px; height: 19px; accent-color: var(--gold); }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .btn {
+      padding: 11px 16px;
+      border-radius: 13px;
+      border: 1px solid rgba(231, 194, 125, 0.3);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--cream);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s;
+    }
+    .btn:hover { background: rgba(231, 194, 125, 0.14); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: linear-gradient(135deg, #f5dba4, #dda955);
+      color: #1f0c14;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .btn-primary:hover { filter: brightness(1.05); background: linear-gradient(135deg, #f5dba4, #dda955); }
+    .btn-crimson {
+      background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+      color: #fff;
+      border-color: transparent;
+    }
+    .btn-danger {
+      background: rgba(255, 107, 125, 0.16);
+      border-color: rgba(255, 107, 125, 0.4);
+      color: #ffb3bc;
+    }
+    .btn-sm { padding: 7px 11px; font-size: 0.8rem; border-radius: 10px; }
+    .btn-full { width: 100%; }
+
+    /* Media attachments list */
+    .media-tools {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    @media (max-width: 480px) {
+      .media-tools { grid-template-columns: 1fr; }
+    }
+    .rec-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(225, 29, 72, 0.22);
+      border: 1px solid rgba(255, 107, 125, 0.5);
+      margin-bottom: 12px;
+    }
+    .rec-bar.active { display: flex; }
+    .rec-pulse {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff4d6d;
+      animation: blink 1s infinite;
+    }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+
+    .media-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .media-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(231, 194, 125, 0.2);
+    }
+    .media-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .media-card audio, .media-card video {
+      width: 100%;
+      border-radius: 10px;
+      max-height: 280px;
+      background: #000;
+    }
+    .media-card img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+
+    /* Status messages */
+    .save-status {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      min-height: 20px;
+      color: var(--gold-bright);
+    }
+    .save-status.ok { color: var(--success); }
+    .save-status.err { color: var(--danger); }
+
+    /* Creator Mode */
+    .creator-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(231, 194, 125, 0.2);
+      margin-bottom: 14px;
+      font-size: 0.82rem;
+    }
+    .creator-subtabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .creator-subtabs .btn { flex: 1; white-space: nowrap; }
+    .creator-subtabs .btn.active {
+      background: linear-gradient(135deg, rgba(168, 35, 58, 0.85), rgba(124, 21, 41, 0.92));
+      border-color: var(--gold);
+      color: #fff;
+    }
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 640px) {
+      .day-pills { grid-template-columns: repeat(12, 1fr); }
+    }
+    .day-pill {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(231, 194, 125, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      position: relative;
+    }
+    .day-pill.customized::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+    }
+    .day-pill.active {
+      background: var(--gold-bright);
+      color: #1f0c14;
+      border-color: var(--gold-bright);
+    }
+
+    .creator-photo-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(231, 194, 125, 0.2);
+    }
+    .creator-photo-preview {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .creator-photo-preview img {
+      width: 68px;
+      height: 68px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Lightbox */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(5, 2, 4, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 96%;
+      max-height: 82vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+    #lightboxCaption {
+      margin-top: 12px;
+      color: var(--cream);
+      font-size: 0.95rem;
+      text-align: center;
+      max-width: 600px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 100;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: rgba(28, 12, 21, 0.96);
+      border: 1px solid rgba(231, 194, 125, 0.45);
+      color: var(--cream);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s, transform 0.25s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .range-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .hidden { display: none !important; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- Cover Screen -->
+  <div id="coverScreen">
+    <div class="cover-card">
+      <div class="cover-ornament">🎄✨</div>
+      <div class="cover-badge">1 al 24 de diciembre · 2026</div>
+      <h1 class="cover-title" id="coverTitle">Nuestro Adviento 2026</h1>
+      <p class="cover-sub" id="coverSubtitle">24 días de pequeños detalles, mensajes y recuerdos hechos especialmente para ti.</p>
+      <button class="cover-btn" id="openCalendarBtn">🎄 Abrir mi calendario</button>
+      <div class="cover-note">Con música navideña suave · Puedes pausarla cuando quieras</div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🎄</div>
+        <div class="brand-text">
+          <div class="brand-title" id="topTitle">Nuestro Adviento 2026</div>
+          <div class="sync-pill">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">Conectando a la nube...</span>
+          </div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="musicToggleBtn" title="Música navideña">🔇</button>
+        <button class="icon-btn" id="creatorOpenBtn" title="Modo Creador">🔑</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1 id="heroTitle">Nuestro Adviento 2026</h1>
+      <p id="heroSubtitle">Cada medianoche se abrirá una nueva ventana con un detalle para ti.</p>
+    </section>
+
+    <section class="countdown-card" id="countdownCard">
+      <div class="countdown-label" id="countdownLabel">Próxima ventana: <strong>Día 1</strong> (1 de diciembre · 12:00 AM)</div>
+      <div class="countdown-timer">
+        <div class="cd-unit"><div class="cd-val" id="cdDays">00</div><div class="cd-lbl">Días</div></div>
+        <div class="cd-unit"><div class="cd-val" id="cdHours">00</div><div class="cd-lbl">Hrs</div></div>
+        <div class="cd-unit"><div class="cd-val" id="cdMins">00</div><div class="cd-lbl">Min</div></div>
+        <div class="cd-unit"><div class="cd-val" id="cdSecs">00</div><div class="cd-lbl">Seg</div></div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="calendar">🎄 Calendario</button>
+      <button class="tab-btn" data-tab="memories">✨ Recuerdos</button>
+    </nav>
+
+    <main id="calendarView">
+      <div class="grid" id="calendarGrid"></div>
+    </main>
+
+    <main id="memoriesView" class="hidden">
+      <div class="memories-list" id="memoriesList"></div>
+    </main>
+  </div>
+
+  <!-- Day Modal -->
+  <div class="modal-backdrop" id="dayModalBackdrop">
+    <div class="modal" id="dayModal">
+      <button class="modal-close" id="closeDayModalBtn">✕</button>
+      <div class="day-header">
+        <div class="day-kicker" id="dmKicker">Día 1 · 1 de diciembre</div>
+        <h2 class="day-title" id="dmTitle">Título del día</h2>
+      </div>
+
+      <div class="letter-box" id="dmMessage"></div>
+
+      <div id="dmCreatorPhotosSection" class="hidden">
+        <h3 class="sub-heading">📷 Fotos para ti</h3>
+        <div class="photo-grid" id="dmCreatorPhotosGrid"></div>
+      </div>
+
+      <div class="activity-box" id="dmActivityBox">
+        <div class="activity-box-title">🎁 Reto o detalle del día</div>
+        <p class="activity-text" id="dmActivity"></p>
+      </div>
+
+      <a class="link-cta hidden" id="dmLinkCta" target="_blank" rel="noopener noreferrer"></a>
+
+      <div class="signature-line" id="dmSignature">Con todo mi amor</div>
+
+      <div id="dmPreviewNotice" class="hidden" style="padding:12px;border-radius:12px;background:rgba(231,194,125,0.14);border:1px solid rgba(231,194,125,0.35);font-size:0.84rem;color:var(--gold-bright);margin-bottom:10px;">
+        👁️ Estás viendo la <strong>Vista Previa</strong> del Modo Creador.
+      </div>
+
+      <div id="dmEntrySection">
+        <div class="section-divider"></div>
+        <h3 class="sub-heading">💌 Tu recuerdo de este día</h3>
+
+        <label class="check-row">
+          <input type="checkbox" id="entryCompleted" />
+          <span>✅ ¡Actividad / detalle cumplido!</span>
+        </label>
+
+        <label class="field-label" for="entryNote">Escribe lo que sentiste o lo que pasó hoy</label>
+        <textarea id="entryNote" placeholder="Escribe aquí tu recuerdo de hoy..."></textarea>
+
+        <div class="rec-bar" id="recBar">
+          <div class="rec-pulse"><span class="rec-dot"></span> Grabando nota de voz... <span id="recTimer">00:00</span></div>
+          <button class="btn btn-crimson btn-sm" id="stopRecBtn">⏹️ Detener</button>
+        </div>
+
+        <div class="media-tools">
+          <button class="btn" id="startRecBtn">🎙️ Nota de voz</button>
+          <button class="btn" id="addEntryPhotoBtn">📷 Subir foto</button>
+          <button class="btn" id="addEntryFileBtn">🎬 Video / archivo</button>
+        </div>
+        <input type="file" id="entryPhotoInput" accept="image/*" multiple class="hidden" />
+        <input type="file" id="entryFileInput" accept="video/*,audio/*,.pdf,.doc,.docx,.txt" class="hidden" />
+        <div class="hint">Fotos se comprimen automáticamente. Videos/archivos hasta 3.5 MB (máx. 4 adjuntos de video/archivo por día).</div>
+
+        <div class="media-list" id="entryMediaList"></div>
+
+        <button class="btn btn-primary btn-full" id="saveEntryBtn" style="margin-top:12px;">💾 Guardar mi recuerdo</button>
+        <div class="save-status" id="entrySaveStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN Modal -->
+  <div class="modal-backdrop" id="pinModalBackdrop">
+    <div class="modal narrow">
+      <button class="modal-close" id="closePinModalBtn">✕</button>
+      <div style="font-size:2rem;margin-bottom:6px;">🔐</div>
+      <h2 style="margin:0 0 6px;color:var(--gold-bright);">Modo Creador</h2>
+      <p class="hint" style="margin-bottom:14px;">Ingresa tu PIN para editar los días, ver recuerdos o descargar el PDF.</p>
+      <input type="password" inputmode="numeric" id="pinInput" placeholder="PIN (ej. 2412)" style="text-align:center;font-size:1.2rem;letter-spacing:0.25em;" />
+      <div class="save-status err" id="pinError"></div>
+      <button class="btn btn-primary btn-full" id="pinSubmitBtn" style="margin-top:10px;">Entrar al Modo Creador</button>
+    </div>
+  </div>
+
+  <!-- Creator Modal -->
+  <div class="modal-backdrop" id="creatorModalBackdrop">
+    <div class="modal wide">
+      <button class="modal-close" id="closeCreatorModalBtn">✕</button>
+      <h2 style="margin:0 0 12px;color:var(--gold-bright);">✨ Panel del Modo Creador</h2>
+
+      <div class="creator-status-bar">
+        <span id="creatorCloudInfo">☁️ Verificando nube...</span>
+        <button class="btn btn-sm" id="manualSyncBtn">🔄 Sincronizar ahora</button>
+      </div>
+
+      <div class="creator-subtabs">
+        <button class="btn active" data-ctab="days">✏️ Días (1-24)</button>
+        <button class="btn" data-ctab="diary">📖 Recuerdos y PDF</button>
+        <button class="btn" data-ctab="settings">⚙️ Ajustes</button>
+      </div>
+
+      <!-- Subtab: Days -->
+      <div id="ctab-days">
+        <div class="day-pills" id="creatorDayPills"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+          <h3 class="sub-heading" id="editingDayHeading" style="margin:0;">Editando Día 1</h3>
+          <button class="btn btn-sm" id="previewDayBtn">👁️ Vista previa</button>
+        </div>
+
+        <label class="field-label" for="edTitle">Título del día</label>
+        <input type="text" id="edTitle" placeholder="Ej. Comienza nuestra Navidad" />
+
+        <label class="field-label" for="edMessage">Mensaje romántico</label>
+        <textarea id="edMessage" placeholder="Escribe el mensaje especial para este día..."></textarea>
+
+        <label class="field-label" for="edActivity">Actividad, reto o detalle del día</label>
+        <textarea id="edActivity" style="min-height:74px;" placeholder="Ej. Hoy nos tomamos un café juntos o escuchamos esta canción..."></textarea>
+
+        <label class="field-label" for="edLinkUrl">Enlace de Spotify, YouTube o sorpresa (opcional)</label>
+        <input type="url" id="edLinkUrl" placeholder="Déjalo vacío si este día no lleva enlace" />
+        <div class="hint">Si este campo queda vacío, no aparecerá ningún botón de enlace para ella.</div>
+
+        <label class="field-label" for="edLinkLabel">Texto del botón de enlace (opcional)</label>
+        <input type="text" id="edLinkLabel" placeholder="Automático según Spotify / YouTube" />
+
+        <label class="field-label">📷 Fotos para ella (opcional · máx. 4 por día)</label>
+        <div class="btn-row" style="margin-top:0;margin-bottom:10px;">
+          <button class="btn btn-sm" id="addCreatorPhotoBtn">➕ Agregar foto</button>
+          <input type="file" id="creatorPhotoInput" accept="image/*" multiple class="hidden" />
+        </div>
+        <div id="creatorPhotosList" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px;"></div>
+
+        <button class="btn btn-primary btn-full" id="saveDayBtn">💾 Guardar cambios del día</button>
+        <div class="save-status" id="daySaveStatus"></div>
+      </div>
+
+      <!-- Subtab: Diary & PDF -->
+      <div id="ctab-diary" class="hidden">
+        <div class="range-grid">
+          <div>
+            <label class="field-label" for="pdfMode">Rango de días</label>
+            <select id="pdfMode">
+              <option value="untilToday">Todos hasta hoy</option>
+              <option value="all">Todos (1 al 24)</option>
+              <option value="custom">Rango personalizado</option>
+            </select>
+          </div>
+          <div id="pdfFromWrap" class="hidden">
+            <label class="field-label" for="pdfFrom">Desde el día</label>
+            <input type="number" id="pdfFrom" min="1" max="24" value="1" />
+          </div>
+          <div id="pdfToWrap" class="hidden">
+            <label class="field-label" for="pdfTo">Hasta el día</label>
+            <input type="number" id="pdfTo" min="1" max="24" value="24" />
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:16px;">
+          <button class="btn btn-primary" id="downloadPdfBtn">📄 Descargar Diario en PDF</button>
+          <button class="btn" id="printDiaryBtn">🖨️ Imprimir / Guardar PDF (respaldo)</button>
+        </div>
+        <div class="save-status" id="pdfStatus"></div>
+
+        <div id="creatorDiaryList" class="memories-list" style="margin-top:12px;"></div>
+      </div>
+
+      <!-- Subtab: Settings -->
+      <div id="ctab-settings" class="hidden">
+        <label class="field-label" for="setTitle">Título del calendario</label>
+        <input type="text" id="setTitle" />
+
+        <label class="field-label" for="setSubtitle">Subtítulo / dedicatoria de portada</label>
+        <textarea id="setSubtitle" style="min-height:70px;"></textarea>
+
+        <label class="field-label" for="setRecipient">Nombre de ella</label>
+        <input type="text" id="setRecipient" placeholder="Ej. Mi amor" />
+
+        <label class="field-label" for="setSignature">Firma al final de cada tarjeta</label>
+        <input type="text" id="setSignature" placeholder="Ej. Con todo mi amor, Manuel" />
+
+        <label class="field-label" for="setPin">PIN del Modo Creador</label>
+        <input type="text" inputmode="numeric" id="setPin" placeholder="2412" />
+
+        <button class="btn btn-primary btn-full" id="saveSettingsBtn" style="margin-top:14px;">💾 Guardar ajustes</button>
+        <div class="save-status" id="settingsSaveStatus"></div>
+
+        <div class="section-divider"></div>
+        <h3 class="sub-heading">📅 Recordatorio diario y respaldo</h3>
+        <div class="btn-row">
+          <button class="btn" id="downloadIcsBtn">📅 Recordatorio diario (6:00 PM)</button>
+          <button class="btn" id="exportJsonBtn">📦 Exportar respaldo (.json)</button>
+          <button class="btn" id="importJsonBtn">📥 Restaurar respaldo (.json)</button>
+          <input type="file" id="importJsonInput" accept="application/json,.json" class="hidden" />
+        </div>
+        <div class="hint" style="margin-top:8px;">El archivo de recordatorio (.ics) se importa en Google Calendar o el calendario de tu teléfono con una alerta diaria a las 6:00 PM del 1 al 23 de diciembre.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div id="lightbox">
+    <img id="lightboxImg" alt="Foto ampliada" />
+    <div id="lightboxCaption"></div>
+    <button class="btn btn-sm" id="closeLightboxBtn" style="margin-top:14px;">Cerrar</button>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore, doc, getDoc, getDocs, setDoc, deleteDoc, collection, onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =====================================================
+    // 1. FIREBASE CONFIGURATION (Proyecto: adviento-2026)
+    // =====================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyCmWwtWdrFc3RDQ6VJNxpkM4X_k2ErkevU",
+      authDomain: "adviento-2026-47cda.firebaseapp.com",
+      projectId: "adviento-2026-47cda",
+      storageBucket: "adviento-2026-47cda.firebasestorage.app",
+      messagingSenderId: "117976671457",
+      appId: "1:117976671457:web:b636d7ca11f54242e903a0",
+      measurementId: "G-ESY7PLC05X"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const CHUNK_SIZE = 240000; // ~240KB per chunk, safely below Firestore 1MB limit
+    const MAX_FILE_BYTES = 3.5 * 1024 * 1024;
+    const LOCAL_CACHE_KEY = "adviento_2026_cache_v1";
+
+    // =====================================================
+    // 2. DEFAULTS (Read-only fallback, never auto-uploaded)
+    // =====================================================
+    const DEFAULT_CONFIG = {
+      title: "Nuestro Adviento 2026",
+      subtitle: "24 días de pequeños detalles, mensajes y recuerdos hechos especialmente para ti.",
+      recipientName: "Mi amor",
+      signature: "Con todo mi amor",
+      pin: "2412",
+      updatedAt: 0
+    };
+
+    function getDefaultDay(day) {
+      if (day === 1) {
+        return {
+          day: 1,
+          title: "Comienza nuestra cuenta regresiva",
+          message: "Hoy empieza diciembre y quise regalarte algo distinto: un rincón solo nuestro donde cada medianoche se abra un pequeño detalle pensado para ti.\n\nGracias por iluminar mis días. Espero que disfrutes abrir cada ventana tanto como yo disfruto prepararla para ti.",
+          activity: "Escribe aquí abajo qué es lo que más ilusión te hace vivir juntos en esta Navidad y guarda tu primer recuerdo.",
+          linkUrl: "",
+          linkLabel: "",
+          creatorPhotos: [],
+          updatedAt: 0
+        };
+      }
+      return {
+        day,
+        title: `Sorpresa del Día ${day}`,
+        message: "Pronto aparecerá aquí tu mensaje especial de este día. ✨",
+        activity: "Tómate un momento para sonreír y guardar un recuerdo especial de hoy.",
+        linkUrl: "",
+        linkLabel: "",
+        creatorPhotos: [],
+        updatedAt: 0
+      };
+    }
+
+    function getDefaultEntry(day) {
+      return {
+        day,
+        note: "",
+        completed: false,
+        media: [],
+        updatedAt: 0
+      };
+    }
+
+    // =====================================================
+    // 3. STATE
+    // =====================================================
+    const state = {
+      config: { ...DEFAULT_CONFIG },
+      days: {},
+      entries: {},
+      cloudConnected: false,
+      activeTab: "calendar",
+      currentModalDay: null,
+      isPreviewMode: false,
+      editingDay: 1,
+      editingCreatorPhotos: [], // [{id, caption, mime, size, chunksCount, dataUrl?, isNew?}]
+      workingEntryMedia: [],    // [{id, type, name, mime, size, chunksCount, createdAt, dataUrl?, isNew?}]
+      pendingDeleteMediaIds: [],
+      mediaCache: new Map()
+    };
+
+    for (let d = 1; d <= 24; d++) {
+      state.days[d] = getDefaultDay(d);
+      state.entries[d] = getDefaultEntry(d);
+    }
+
+    // Load local cache purely for instant first paint (cloud overrides if newer)
+    try {
+      const cached = JSON.parse(localStorage.getItem(LOCAL_CACHE_KEY) || "null");
+      if (cached) {
+        if (cached.config && (cached.config.updatedAt || 0) > 0) {
+          state.config = { ...DEFAULT_CONFIG, ...cached.config };
+        }
+        if (cached.days) {
+          for (let d = 1; d <= 24; d++) {
+            if (cached.days[d] && (cached.days[d].updatedAt || 0) > 0) {
+              state.days[d] = { ...getDefaultDay(d), ...cached.days[d] };
+            }
+          }
+        }
+        if (cached.entries) {
+          for (let d = 1; d <= 24; d++) {
+            if (cached.entries[d] && (cached.entries[d].updatedAt || 0) > 0) {
+              state.entries[d] = { ...getDefaultEntry(d), ...cached.entries[d] };
+            }
+          }
+        }
+      }
+    } catch (_) {}
+
+    function saveLocalCache() {
+      try {
+        localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify({
+          config: state.config,
+          days: state.days,
+          entries: state.entries
+        }));
+      } catch (_) {}
+    }
+
+    // =====================================================
+    // 4. UTILITIES
+    // =====================================================
+    const $ = (id) => document.getElementById(id);
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatTimeNow() {
+      const now = new Date();
+      return now.toLocaleTimeString("es-HN", { hour: "2-digit", minute: "2-digit" });
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 3200);
+    }
+
+    function uid(prefix = "m") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+
+    function getUnlockDate(day) {
+      return new Date(2026, 11, day, 0, 0, 0, 0); // Dec 2026, 00:00 local time
+    }
+
+    function isDayUnlocked(day) {
+      return Date.now() >= getUnlockDate(day).getTime();
+    }
+
+    function getCurrentDecemberDay() {
+      const now = new Date();
+      if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+        return now.getDate();
+      }
+      return 0;
+    }
+
+    function getHighestUnlockedDay() {
+      let max = 0;
+      for (let d = 1; d <= 24; d++) {
+        if (isDayUnlocked(d)) max = d;
+      }
+      return max;
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes) return "0 KB";
+      if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+    }
+
+    function compressImage(file, maxSide = 1080, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer la imagen."));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Imagen no válida."));
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxSide || height > maxSide) {
+              if (width > height) {
+                height = Math.round((height * maxSide) / width);
+                width = maxSide;
+              } else {
+                width = Math.round((width * maxSide) / height);
+                height = maxSide;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL("image/jpeg", quality);
+            resolve({ dataUrl, mime: "image/jpeg", size: Math.round(dataUrl.length * 0.75) });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("No se pudo leer el archivo."));
+        reader.onload = () => resolve(reader.result);
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =====================================================
+    // 5. MEDIA CHUNKING IN FIRESTORE (advent_media)
+    // =====================================================
+    async function uploadMediaChunks(mediaId, dataUrl, mime, onProgress) {
+      const totalChunks = Math.ceil(dataUrl.length / CHUNK_SIZE);
+      for (let i = 0; i < totalChunks; i++) {
+        const slice = dataUrl.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+        await setDoc(doc(db, "advent_media", `${mediaId}_chunk_${i}`), {
+          mediaId,
+          index: i,
+          totalChunks,
+          mime: mime || "",
+          data: slice,
+          updatedAt: Date.now()
+        });
+        if (onProgress) onProgress(i + 1, totalChunks);
+      }
+      state.mediaCache.set(mediaId, dataUrl);
+      return totalChunks;
+    }
+
+    async function fetchMediaDataUrl(mediaItem) {
+      if (!mediaItem || !mediaItem.id) return null;
+      if (mediaItem.dataUrl) return mediaItem.dataUrl;
+      if (state.mediaCache.has(mediaItem.id)) return state.mediaCache.get(mediaItem.id);
+
+      const count = mediaItem.chunksCount || 1;
+      const promises = [];
+      for (let i = 0; i < count; i++) {
+        promises.push(getDoc(doc(db, "advent_media", `${mediaItem.id}_chunk_${i}`)));
+      }
+      const snaps = await Promise.all(promises);
+      let combined = "";
+      for (const s of snaps) {
+        if (!s.exists()) return null;
+        combined += s.data().data || "";
+      }
+      state.mediaCache.set(mediaItem.id, combined);
+      return combined;
+    }
+
+    async function deleteMediaChunks(mediaId, chunksCount = 1) {
+      const count = Math.max(1, chunksCount || 1);
+      const jobs = [];
+      for (let i = 0; i < count; i++) {
+        jobs.push(deleteDoc(doc(db, "advent_media", `${mediaId}_chunk_${i}`)).catch(() => {}));
+      }
+      await Promise.all(jobs);
+      state.mediaCache.delete(mediaId);
+    }
+
+    // =====================================================
+    // 6. FIRESTORE REAL-TIME SYNC
+    // =====================================================
+    function setSyncUI(status, text) {
+      const dot = $("syncDot");
+      const label = $("syncText");
+      dot.className = "sync-dot" + (status === "ok" ? " ok" : status === "err" ? " err" : "");
+      label.textContent = text;
+      updateCreatorCloudSummary();
+    }
+
+    function updateCreatorCloudSummary() {
+      const el = $("creatorCloudInfo");
+      if (!el) return;
+      let customCount = 0;
+      for (let d = 1; d <= 24; d++) {
+        if ((state.days[d].updatedAt || 0) > 0) customCount++;
+      }
+      el.textContent = state.cloudConnected
+        ? `☁️ Nube conectada · ${customCount}/24 días guardados`
+        : `⚠️ Sin conexión a la nube · ${customCount}/24 días locales`;
+    }
+
+    function startCloudSync() {
+      onSnapshot(
+        doc(db, "advent_config", "main"),
+        (snap) => {
+          state.cloudConnected = true;
+          setSyncUI("ok", "Nube conectada");
+          if (snap.exists()) {
+            state.config = { ...DEFAULT_CONFIG, ...snap.data() };
+            saveLocalCache();
+            renderTexts();
+          }
+        },
+        (err) => {
+          console.error("Config sync error:", err);
+          state.cloudConnected = false;
+          setSyncUI("err", "Error de conexión");
+        }
+      );
+
+      onSnapshot(
+        collection(db, "advent_days"),
+        (snap) => {
+          state.cloudConnected = true;
+          setSyncUI("ok", "Nube conectada");
+          snap.forEach((dSnap) => {
+            const data = dSnap.data();
+            const dayNum = Number(data.day || dSnap.id.replace("day_", ""));
+            if (dayNum >= 1 && dayNum <= 24) {
+              state.days[dayNum] = { ...getDefaultDay(dayNum), ...data, day: dayNum };
+            }
+          });
+          saveLocalCache();
+          renderCalendarGrid();
+          renderCreatorDayPills();
+          if (state.activeTab === "memories") renderMemoriesView();
+          updateCreatorCloudSummary();
+        },
+        (err) => {
+          console.error("Days sync error:", err);
+          state.cloudConnected = false;
+          setSyncUI("err", "Error al sincronizar días");
+        }
+      );
+
+      onSnapshot(
+        collection(db, "advent_entries"),
+        (snap) => {
+          state.cloudConnected = true;
+          setSyncUI("ok", "Nube conectada");
+          snap.forEach((eSnap) => {
+            const data = eSnap.data();
+            const dayNum = Number(data.day || eSnap.id.replace("entry_", ""));
+            if (dayNum >= 1 && dayNum <= 24) {
+              state.entries[dayNum] = { ...getDefaultEntry(dayNum), ...data, day: dayNum };
+            }
+          });
+          saveLocalCache();
+          renderCalendarGrid();
+          if (state.activeTab === "memories") renderMemoriesView();
+          if (!$("ctab-diary").classList.contains("hidden")) renderCreatorDiary();
+        },
+        (err) => {
+          console.error("Entries sync error:", err);
+        }
+      );
+    }
+
+    async function manualCloudRefresh() {
+      const btn = $("manualSyncBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ Sincronizando...";
+      try {
+        const [cfgSnap, daysSnap, entriesSnap] = await Promise.all([
+          getDoc(doc(db, "advent_config", "main")),
+          getDocs(collection(db, "advent_days")),
+          getDocs(collection(db, "advent_entries"))
+        ]);
+        if (cfgSnap.exists()) state.config = { ...DEFAULT_CONFIG, ...cfgSnap.data() };
+        daysSnap.forEach((dSnap) => {
+          const data = dSnap.data();
+          const dayNum = Number(data.day || dSnap.id.replace("day_", ""));
+          if (dayNum >= 1 && dayNum <= 24) state.days[dayNum] = { ...getDefaultDay(dayNum), ...data, day: dayNum };
+        });
+        entriesSnap.forEach((eSnap) => {
+          const data = eSnap.data();
+          const dayNum = Number(data.day || eSnap.id.replace("entry_", ""));
+          if (dayNum >= 1 && dayNum <= 24) state.entries[dayNum] = { ...getDefaultEntry(dayNum), ...data, day: dayNum };
+        });
+        state.cloudConnected = true;
+        saveLocalCache();
+        renderAll();
+        loadDayIntoEditor(state.editingDay);
+        loadSettingsIntoForm();
+        setSyncUI("ok", `Sincronizado (${formatTimeNow()})`);
+        showToast("✅ Datos actualizados desde la nube");
+      } catch (err) {
+        console.error(err);
+        showToast("❌ No se pudo conectar: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔄 Sincronizar ahora";
+      }
+    }
+
+    // =====================================================
+    // 7. CHRISTMAS MUSIC ENGINE (Web Audio API)
+    // =====================================================
+    const music = {
+      ctx: null,
+      playing: false,
+      timer: null,
+      step: 0,
+      masterGain: null,
+      // Gentle melody combining Silent Night & We Wish You a Merry Christmas (MIDI notes, duration in beats)
+      score: [
+        // Silent Night (soft music-box)
+        [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+        [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+        [74, 2], [74, 1], [71, 3],
+        [72, 2], [72, 1], [67, 3],
+        [69, 2], [69, 1], [72, 1.5], [71, 0.5], [69, 1],
+        [67, 1.5], [69, 0.5], [67, 1], [64, 3],
+        [74, 2], [74, 1], [77, 1.5], [74, 0.5], [71, 1],
+        [72, 3], [76, 3],
+        [72, 1], [67, 1], [64, 1], [67, 1.5], [65, 0.5], [62, 1],
+        [60, 4], [0, 1],
+        // We Wish You a Merry Christmas (gentle lullaby tempo)
+        [62, 1], [67, 1], [67, 0.5], [69, 0.5], [67, 0.5], [66, 0.5],
+        [64, 1], [64, 1], [64, 1],
+        [69, 1], [69, 0.5], [71, 0.5], [69, 0.5], [67, 0.5],
+        [66, 1], [62, 1], [62, 1],
+        [71, 1], [71, 0.5], [72, 0.5], [71, 0.5], [69, 0.5],
+        [67, 1], [64, 1], [62, 0.5], [62, 0.5],
+        [64, 1], [69, 1], [66, 1], [67, 3], [0, 1.5]
+      ],
+      midiToFreq(m) {
+        return 440 * Math.pow(2, (m - 69) / 12);
+      },
+      ensureCtx() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AC();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.14;
+          this.masterGain.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+      },
+      playTone(midi, durSec) {
+        if (!midi || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const freq = this.midiToFreq(midi);
+
+        // Fundamental (warm sine)
+        const osc1 = this.ctx.createOscillator();
+        const g1 = this.ctx.createGain();
+        osc1.type = "sine";
+        osc1.frequency.setValueAtTime(freq, now);
+
+        // Soft bell overtone
+        const osc2 = this.ctx.createOscillator();
+        const g2 = this.ctx.createGain();
+        osc2.type = "triangle";
+        osc2.frequency.setValueAtTime(freq * 2, now);
+
+        g1.gain.setValueAtTime(0.001, now);
+        g1.gain.exponentialRampToValueAtTime(0.55, now + 0.03);
+        g1.gain.exponentialRampToValueAtTime(0.001, now + Math.max(0.35, durSec * 1.15));
+
+        g2.gain.setValueAtTime(0.001, now);
+        g2.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + Math.min(0.6, durSec * 0.7));
+
+        osc1.connect(g1).connect(this.masterGain);
+        osc2.connect(g2).connect(this.masterGain);
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + durSec * 1.2 + 0.05);
+        osc2.stop(now + durSec * 0.9 + 0.05);
+      },
+      scheduleNext() {
+        if (!this.playing) return;
+        const [midi, beats] = this.score[this.step % this.score.length];
+        const beatSec = 0.56;
+        const durSec = beats * beatSec;
+        if (midi > 0) this.playTone(midi, durSec);
+        this.step = (this.step + 1) % this.score.length;
+        this.timer = setTimeout(() => this.scheduleNext(), durSec * 1000);
+      },
+      start() {
+        try {
+          this.ensureCtx();
+          if (this.playing) return;
+          this.playing = true;
+          $("musicToggleBtn").textContent = "🔊";
+          this.scheduleNext();
+        } catch (_) {}
+      },
+      pause() {
+        this.playing = false;
+        clearTimeout(this.timer);
+        $("musicToggleBtn").textContent = "🔇";
+      },
+      toggle() {
+        if (this.playing) this.pause();
+        else this.start();
+      }
+    };
+
+    // =====================================================
+    // 8. SNOW CANVAS ANIMATION
+    // =====================================================
+    function initSnow() {
+      const canvas = $("snowCanvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      const flakes = Array.from({ length: 48 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.8,
+        vy: Math.random() * 0.65 + 0.25,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.55 + 0.25
+      }));
+
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.y += f.vy;
+          f.x += f.vx;
+          if (f.y > h) { f.y = -4; f.x = Math.random() * w; }
+          if (f.x > w) f.x = 0;
+          if (f.x < 0) f.x = w;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 248, 236, ${f.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    // =====================================================
+    // 9. RENDERING UI
+    // =====================================================
+    function renderTexts() {
+      const { title, subtitle } = state.config;
+      document.title = title;
+      $("coverTitle").textContent = title;
+      $("coverSubtitle").textContent = subtitle;
+      $("topTitle").textContent = title;
+      $("heroTitle").textContent = title;
+      $("heroSubtitle").textContent = subtitle;
+    }
+
+    function renderCountdown() {
+      let nextDay = null;
+      for (let d = 1; d <= 24; d++) {
+        if (!isDayUnlocked(d)) { nextDay = d; break; }
+      }
+      const card = $("countdownCard");
+      if (!nextDay) {
+        $("countdownLabel").innerHTML = "🎄 <strong>¡Todas las 24 ventanas están abiertas!</strong> Feliz Navidad ✨";
+        $("cdDays").textContent = "00";
+        $("cdHours").textContent = "00";
+        $("cdMins").textContent = "00";
+        $("cdSecs").textContent = "00";
+        return;
+      }
+      const diff = Math.max(0, getUnlockDate(nextDay).getTime() - Date.now());
+      const days = Math.floor(diff / 86400000);
+      const hrs = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      const secs = Math.floor((diff % 60000) / 1000);
+
+      $("countdownLabel").innerHTML = `Próxima ventana: <strong>Día ${nextDay}</strong> (${nextDay} de diciembre · 12:00 AM)`;
+      $("cdDays").textContent = String(days).padStart(2, "0");
+      $("cdHours").textContent = String(hrs).padStart(2, "0");
+      $("cdMins").textContent = String(mins).padStart(2, "0");
+      $("cdSecs").textContent = String(secs).padStart(2, "0");
+
+      // Trigger grid refresh right at midnight unlock
+      const unlockedNow = getHighestUnlockedDay();
+      if (renderCountdown._lastUnlocked !== undefined && unlockedNow !== renderCountdown._lastUnlocked) {
+        renderCalendarGrid();
+        showToast(`✨ ¡Se desbloqueó el Día ${unlockedNow}!`);
+      }
+      renderCountdown._lastUnlocked = unlockedNow;
+    }
+
+    function renderCalendarGrid() {
+      const grid = $("calendarGrid");
+      const todayDec = getCurrentDecemberDay();
+      grid.innerHTML = "";
+      for (let d = 1; d <= 24; d++) {
+        const unlocked = isDayUnlocked(d);
+        const isToday = unlocked && todayDec === d;
+        const entry = state.entries[d];
+        const hasMemory = Boolean(entry && (entry.note?.trim() || entry.completed || (entry.media && entry.media.length)));
+        const hasCreatorPhotos = Boolean(state.days[d]?.creatorPhotos?.length);
+
+        const btn = document.createElement("button");
+        btn.className = `door ${unlocked ? "unlocked" : "locked"} ${isToday ? "today" : ""}`;
+        btn.innerHTML = `
+          <div class="door-badges">
+            ${entry?.completed ? "<span>✅</span>" : ""}
+            ${hasMemory && !entry?.completed ? "<span>💌</span>" : ""}
+            ${unlocked && hasCreatorPhotos ? "<span>📷</span>" : ""}
+          </div>
+          <div class="door-num">${d}</div>
+          <div class="door-status">${unlocked ? "Abrir ✨" : "🔒 Dic " + d}</div>
+          ${isToday ? '<div class="door-today-tag">Hoy</div>' : ""}
+        `;
+        btn.addEventListener("click", () => {
+          if (!unlocked) {
+            showToast(`🔒 El Día ${d} se abre el ${d} de diciembre a las 12:00 AM`);
+            return;
+          }
+          openDayModal(d, false);
+        });
+        grid.appendChild(btn);
+      }
+    }
+
+    async function renderMemoriesView() {
+      const wrap = $("memoriesList");
+      const maxUnlocked = getHighestUnlockedDay();
+      const cards = [];
+      for (let d = 1; d <= maxUnlocked; d++) {
+        const entry = state.entries[d];
+        const dayData = state.days[d];
+        const hasEntry = entry && (entry.note?.trim() || entry.completed || (entry.media && entry.media.length));
+        const hasCreatorPhotos = dayData?.creatorPhotos?.length > 0;
+        if (hasEntry || hasCreatorPhotos) {
+          cards.push({ d, dayData, entry });
+        }
+      }
+
+      if (!cards.length) {
+        wrap.innerHTML = `<div class="empty-box">✨ Aquí irán apareciendo todos tus recuerdos, fotos y notas de voz conforme abras cada día de diciembre.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = "";
+      for (const { d, dayData, entry } of cards) {
+        const card = document.createElement("div");
+        card.className = "memory-card";
+        card.innerHTML = `
+          <div class="memory-head">
+            <span class="memory-day-pill">🎄 Día ${d} · ${escapeHtml(dayData.title)}</span>
+            ${entry.completed ? '<span style="font-size:0.8rem;color:var(--success);font-weight:700;">✅ Cumplido</span>' : ""}
+          </div>
+          ${entry.note?.trim() ? `<div class="letter-box" style="margin-bottom:10px;">${escapeHtml(entry.note)}</div>` : ""}
+          <div class="photo-grid hidden" id="memCreatorPhotos_${d}"></div>
+          <div class="media-list" id="memEntryMedia_${d}"></div>
+        `;
+        wrap.appendChild(card);
+
+        if (dayData.creatorPhotos?.length) {
+          const g = card.querySelector(`#memCreatorPhotos_${d}`);
+          g.classList.remove("hidden");
+          for (const ph of dayData.creatorPhotos) {
+            const url = await fetchMediaDataUrl(ph);
+            if (!url) continue;
+            const item = document.createElement("div");
+            item.className = "photo-item";
+            item.innerHTML = `
+              <img src="${url}" alt="Foto" />
+              ${ph.caption ? `<div class="photo-caption">${escapeHtml(ph.caption)}</div>` : ""}
+            `;
+            item.querySelector("img").addEventListener("click", () => openLightbox(url, ph.caption || `Día ${d}`));
+            g.appendChild(item);
+          }
+        }
+
+        if (entry.media?.length) {
+          const ml = card.querySelector(`#memEntryMedia_${d}`);
+          for (const m of entry.media) {
+            const url = await fetchMediaDataUrl(m);
+            if (!url) continue;
+            ml.appendChild(buildMediaDisplayNode(m, url, false));
+          }
+        }
+      }
+    }
+
+    function renderAll() {
+      renderTexts();
+      renderCountdown();
+      renderCalendarGrid();
+      if (state.activeTab === "memories") renderMemoriesView();
+      updateCreatorCloudSummary();
+    }
+
+    // =====================================================
+    // 10. LIGHTBOX & MEDIA RENDER HELPER
+    // =====================================================
+    function openLightbox(src, caption = "") {
+      $("lightboxImg").src = src;
+      $("lightboxCaption").textContent = caption;
+      $("lightbox").classList.add("open");
+    }
+
+    $("closeLightboxBtn").addEventListener("click", () => $("lightbox").classList.remove("open"));
+    $("lightbox").addEventListener("click", (e) => {
+      if (e.target.id === "lightbox") $("lightbox").classList.remove("open");
+    });
+
+    function buildMediaDisplayNode(item, dataUrl, removable = false, onRemove = null, downloadable = false) {
+      const box = document.createElement("div");
+      box.className = "media-card";
+      const icon = item.type === "audio" ? "🎙️" : item.type === "photo" ? "📷" : item.type === "video" ? "🎬" : "📎";
+
+      const top = document.createElement("div");
+      top.className = "media-card-top";
+      top.innerHTML = `<span>${icon} ${escapeHtml(item.name || "Archivo")} (${formatBytes(item.size)})</span>`;
+
+      const actions = document.createElement("div");
+      actions.style.display = "flex";
+      actions.style.gap = "6px";
+      if (downloadable) {
+        const dl = document.createElement("a");
+        dl.href = dataUrl;
+        dl.download = item.name || `recuerdo_${item.id}`;
+        dl.className = "btn btn-sm";
+        dl.textContent = "⬇️ Descargar";
+        actions.appendChild(dl);
+      }
+      if (removable && onRemove) {
+        const rm = document.createElement("button");
+        rm.className = "btn btn-danger btn-sm";
+        rm.textContent = "🗑️";
+        rm.addEventListener("click", onRemove);
+        actions.appendChild(rm);
+      }
+      top.appendChild(actions);
+      box.appendChild(top);
+
+      if (item.type === "photo") {
+        const img = document.createElement("img");
+        img.src = dataUrl;
+        img.alt = item.name || "Foto";
+        img.addEventListener("click", () => openLightbox(dataUrl, item.name || ""));
+        box.appendChild(img);
+      } else if (item.type === "audio") {
+        const audio = document.createElement("audio");
+        audio.controls = true;
+        audio.src = dataUrl;
+        audio.addEventListener("play", () => music.pause());
+        box.appendChild(audio);
+      } else if (item.type === "video") {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.src = dataUrl;
+        video.addEventListener("play", () => music.pause());
+        box.appendChild(video);
+      } else {
+        const link = document.createElement("a");
+        link.href = dataUrl;
+        link.download = item.name || "archivo";
+        link.className = "btn btn-sm";
+        link.textContent = "📄 Abrir / descargar archivo";
+        box.appendChild(link);
+      }
+      return box;
+    }
+
+    // =====================================================
+    // 11. DAY MODAL (Her View + Voice Recorder + Media)
+    // =====================================================
+    let mediaRecorder = null;
+    let recChunks = [];
+    let recInterval = null;
+    let recSeconds = 0;
+
+    function stopRecorderIfActive() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      clearInterval(recInterval);
+      $("recBar").classList.remove("active");
+    }
+
+    async function openDayModal(day, previewMode = false) {
+      state.currentModalDay = day;
+      state.isPreviewMode = previewMode;
+      state.pendingDeleteMediaIds = [];
+      stopRecorderIfActive();
+
+      const dayData = previewMode ? getEditorDraftDayData() : state.days[day];
+      const entry = state.entries[day] || getDefaultEntry(day);
+
+      $("dmKicker").textContent = `Día ${day} · ${day} de diciembre de 2026`;
+      $("dmTitle").textContent = dayData.title || `Día ${day}`;
+      $("dmMessage").textContent = dayData.message || "";
+      $("dmActivity").textContent = dayData.activity || "";
+      $("dmActivityBox").classList.toggle("hidden", !dayData.activity?.trim());
+      $("dmSignature").textContent = state.config.signature || "Con todo mi amor";
+
+      // Conditional Link CTA
+      const cta = $("dmLinkCta");
+      const url = (dayData.linkUrl || "").trim();
+      if (url) {
+        cta.href = url;
+        const lower = url.toLowerCase();
+        cta.className = "link-cta";
+        if (lower.includes("spotify.com") || lower.includes("open.spotify")) {
+          cta.textContent = dayData.linkLabel?.trim() || "🎵 Escuchar en Spotify";
+        } else if (lower.includes("youtube.com") || lower.includes("youtu.be")) {
+          cta.classList.add("youtube");
+          cta.textContent = dayData.linkLabel?.trim() || "▶️ Ver video en YouTube";
+        } else {
+          cta.classList.add("generic");
+          cta.textContent = dayData.linkLabel?.trim() || "🔗 Abrir enlace sorpresa";
+        }
+      } else {
+        cta.className = "link-cta hidden";
+        cta.removeAttribute("href");
+      }
+
+      // Creator photos
+      const phSection = $("dmCreatorPhotosSection");
+      const phGrid = $("dmCreatorPhotosGrid");
+      phGrid.innerHTML = "";
+      const cPhotos = dayData.creatorPhotos || [];
+      if (cPhotos.length) {
+        phSection.classList.remove("hidden");
+        phGrid.innerHTML = `<div class="hint">Cargando fotos...</div>`;
+        const loaded = [];
+        for (const ph of cPhotos) {
+          const dataUrl = ph.dataUrl || await fetchMediaDataUrl(ph);
+          if (dataUrl) loaded.push({ ...ph, dataUrl });
+        }
+        phGrid.innerHTML = "";
+        for (const ph of loaded) {
+          const item = document.createElement("div");
+          item.className = "photo-item";
+          item.innerHTML = `
+            <img src="${ph.dataUrl}" alt="Foto" />
+            ${ph.caption ? `<div class="photo-caption">${escapeHtml(ph.caption)}</div>` : ""}
+          `;
+          item.querySelector("img").addEventListener("click", () => openLightbox(ph.dataUrl, ph.caption || `Día ${day}`));
+          phGrid.appendChild(item);
+        }
+      } else {
+        phSection.classList.add("hidden");
+      }
+
+      // Preview vs Her Entry
+      $("dmPreviewNotice").classList.toggle("hidden", !previewMode);
+      $("dmEntrySection").classList.toggle("hidden", previewMode);
+
+      if (!previewMode) {
+        $("entryCompleted").checked = Boolean(entry.completed);
+        $("entryNote").value = entry.note || "";
+        $("entrySaveStatus").textContent = "";
+        $("entrySaveStatus").className = "save-status";
+
+        state.workingEntryMedia = (entry.media || []).map((m) => ({ ...m }));
+        await renderWorkingEntryMedia();
+      }
+
+      $("dayModalBackdrop").classList.add("open");
+    }
+
+    async function renderWorkingEntryMedia() {
+      const list = $("entryMediaList");
+      list.innerHTML = "";
+      for (let i = 0; i < state.workingEntryMedia.length; i++) {
+        const item = state.workingEntryMedia[i];
+        const url = item.dataUrl || await fetchMediaDataUrl(item);
+        if (!url) continue;
+        item.dataUrl = url;
+        const node = buildMediaDisplayNode(item, url, true, () => {
+          if (!item.isNew) state.pendingDeleteMediaIds.push({ id: item.id, chunksCount: item.chunksCount });
+          state.workingEntryMedia.splice(i, 1);
+          renderWorkingEntryMedia();
+        });
+        list.appendChild(node);
+      }
+    }
+
+    $("dmLinkCta").addEventListener("click", () => music.pause());
+    $("closeDayModalBtn").addEventListener("click", () => {
+      stopRecorderIfActive();
+      $("dayModalBackdrop").classList.remove("open");
+    });
+
+    // Voice note recording
+    $("startRecBtn").addEventListener("click", async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast("❌ Tu navegador no soporta grabación de audio.");
+        return;
+      }
+      music.pause();
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const mimeTypes = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
+        const chosen = mimeTypes.find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+        mediaRecorder = chosen ? new MediaRecorder(stream, { mimeType: chosen }) : new MediaRecorder(stream);
+        recChunks = [];
+        recSeconds = 0;
+        $("recTimer").textContent = "00:00";
+        $("recBar").classList.add("active");
+
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recChunks.push(e.data);
+        };
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach((t) => t.stop());
+          clearInterval(recInterval);
+          $("recBar").classList.remove("active");
+          const mime = mediaRecorder.mimeType || "audio/webm";
+          const blob = new Blob(recChunks, { type: mime });
+          if (blob.size > MAX_FILE_BYTES) {
+            showToast("⚠️ La nota de voz supera los 3.5 MB. Intenta grabarla un poco más corta.");
+            return;
+          }
+          const ext = mime.includes("mp4") ? "m4a" : "webm";
+          const dataUrl = await fileToDataUrl(blob);
+          state.workingEntryMedia.push({
+            id: uid("aud"),
+            type: "audio",
+            name: `Nota de voz (${$("recTimer").textContent}).${ext}`,
+            mime,
+            size: blob.size,
+            createdAt: Date.now(),
+            dataUrl,
+            isNew: true
+          });
+          await renderWorkingEntryMedia();
+          showToast("🎙️ Nota de voz lista. Pulsa Guardar mi recuerdo.");
+        };
+
+        mediaRecorder.start();
+        recInterval = setInterval(() => {
+          recSeconds++;
+          const m = String(Math.floor(recSeconds / 60)).padStart(2, "0");
+          const s = String(recSeconds % 60).padStart(2, "0");
+          $("recTimer").textContent = `${m}:${s}`;
+          if (recSeconds >= 180) stopRecorderIfActive();
+        }, 1000);
+      } catch (err) {
+        showToast("❌ Permite el acceso al micrófono para grabar tu nota de voz.");
+      }
+    });
+
+    $("stopRecBtn").addEventListener("click", stopRecorderIfActive);
+
+    // Entry photos
+    $("addEntryPhotoBtn").addEventListener("click", () => $("entryPhotoInput").click());
+    $("entryPhotoInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      for (const f of files) {
+        try {
+          const comp = await compressImage(f, 1080, 0.78);
+          state.workingEntryMedia.push({
+            id: uid("img"),
+            type: "photo",
+            name: f.name.replace(/\.[^.]+$/, "") + ".jpg",
+            mime: comp.mime,
+            size: comp.size,
+            createdAt: Date.now(),
+            dataUrl: comp.dataUrl,
+            isNew: true
+          });
+        } catch (err) {
+          showToast("❌ Error procesando foto: " + err.message);
+        }
+      }
+      await renderWorkingEntryMedia();
+    });
+
+    // Entry video/files
+    $("addEntryFileBtn").addEventListener("click", () => $("entryFileInput").click());
+    $("entryFileInput").addEventListener("change", async (e) => {
+      const f = e.target.files?.[0];
+      e.target.value = "";
+      if (!f) return;
+      const nonPhotoCount = state.workingEntryMedia.filter((m) => m.type === "video" || m.type === "file").length;
+      if (nonPhotoCount >= 4) {
+        showToast("⚠️ Máximo 4 videos o archivos por día.");
+        return;
+      }
+      if (f.size > MAX_FILE_BYTES) {
+        showToast(`⚠️ El archivo pesa ${formatBytes(f.size)}. El límite es 3.5 MB.`);
+        return;
+      }
+      const dataUrl = await fileToDataUrl(f);
+      const type = f.type.startsWith("video/") ? "video" : f.type.startsWith("audio/") ? "audio" : "file";
+      state.workingEntryMedia.push({
+        id: uid("fil"),
+        type,
+        name: f.name,
+        mime: f.type || "application/octet-stream",
+        size: f.size,
+        createdAt: Date.now(),
+        dataUrl,
+        isNew: true
+      });
+      await renderWorkingEntryMedia();
+    });
+
+    // Save Her Entry
+    $("saveEntryBtn").addEventListener("click", async () => {
+      const day = state.currentModalDay;
+      if (!day) return;
+      const btn = $("saveEntryBtn");
+      const status = $("entrySaveStatus");
+      btn.disabled = true;
+      btn.textContent = "⏳ Guardando en la nube...";
+      status.className = "save-status";
+      status.textContent = "Subiendo recuerdos...";
+
+      try {
+        const savedMediaMeta = [];
+        for (const item of state.workingEntryMedia) {
+          if (item.isNew && item.dataUrl) {
+            const chunksCount = await uploadMediaChunks(item.id, item.dataUrl, item.mime, (c, t) => {
+              status.textContent = `Subiendo ${item.name} (${c}/${t})...`;
+            });
+            savedMediaMeta.push({
+              id: item.id,
+              type: item.type,
+              name: item.name,
+              mime: item.mime,
+              size: item.size,
+              chunksCount,
+              createdAt: item.createdAt || Date.now()
+            });
+            item.isNew = false;
+            item.chunksCount = chunksCount;
+          } else {
+            savedMediaMeta.push({
+              id: item.id,
+              type: item.type,
+              name: item.name,
+              mime: item.mime,
+              size: item.size,
+              chunksCount: item.chunksCount || 1,
+              createdAt: item.createdAt || Date.now()
+            });
+          }
+        }
+
+        const payload = {
+          day,
+          note: $("entryNote").value,
+          completed: $("entryCompleted").checked,
+          media: savedMediaMeta,
+          updatedAt: Date.now()
+        };
+
+        await setDoc(doc(db, "advent_entries", `entry_${day}`), payload);
+
+        for (const del of state.pendingDeleteMediaIds) {
+          await deleteMediaChunks(del.id, del.chunksCount);
+        }
+        state.pendingDeleteMediaIds = [];
+
+        state.entries[day] = payload;
+        saveLocalCache();
+        renderCalendarGrid();
+        status.className = "save-status ok";
+        status.textContent = `✅ Guardado en la nube (${formatTimeNow()})`;
+        showToast("💌 ¡Tu recuerdo quedó guardado!");
+      } catch (err) {
+        console.error(err);
+        status.className = "save-status err";
+        status.textContent = `❌ Error al guardar: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar mi recuerdo";
+      }
+    });
+
+    // =====================================================
+    // 12. CREATOR MODE (PIN, Editor, Photos, Diary/PDF, Settings)
+    // =====================================================
+    $("creatorOpenBtn").addEventListener("click", () => {
+      $("pinInput").value = "";
+      $("pinError").textContent = "";
+      $("pinModalBackdrop").classList.add("open");
+      setTimeout(() => $("pinInput").focus(), 100);
+    });
+    $("closePinModalBtn").addEventListener("click", () => $("pinModalBackdrop").classList.remove("open"));
+
+    function submitPin() {
+      const entered = $("pinInput").value.trim();
+      const expected = String(state.config.pin || "2412").trim();
+      if (entered === expected) {
+        $("pinModalBackdrop").classList.remove("open");
+        openCreatorModal();
+      } else {
+        $("pinError").textContent = "PIN incorrecto. Intenta de nuevo.";
+      }
+    }
+    $("pinSubmitBtn").addEventListener("click", submitPin);
+    $("pinInput").addEventListener("keydown", (e) => { if (e.key === "Enter") submitPin(); });
+
+    function openCreatorModal() {
+      renderCreatorDayPills();
+      loadDayIntoEditor(state.editingDay);
+      loadSettingsIntoForm();
+      updateCreatorCloudSummary();
+      $("creatorModalBackdrop").classList.add("open");
+    }
+    $("closeCreatorModalBtn").addEventListener("click", () => $("creatorModalBackdrop").classList.remove("open"));
+    $("manualSyncBtn").addEventListener("click", manualCloudRefresh);
+
+    // Subtabs inside Creator Mode
+    document.querySelectorAll(".creator-subtabs .btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".creator-subtabs .btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const tab = b.dataset.ctab;
+        ["days", "diary", "settings"].forEach((t) => {
+          $(`ctab-${t}`).classList.toggle("hidden", t !== tab);
+        });
+        if (tab === "diary") renderCreatorDiary();
+      });
+    });
+
+    function renderCreatorDayPills() {
+      const wrap = $("creatorDayPills");
+      wrap.innerHTML = "";
+      for (let d = 1; d <= 24; d++) {
+        const b = document.createElement("button");
+        const isCustom = (state.days[d]?.updatedAt || 0) > 0;
+        b.className = `day-pill ${d === state.editingDay ? "active" : ""} ${isCustom ? "customized" : ""}`;
+        b.textContent = d;
+        b.addEventListener("click", () => loadDayIntoEditor(d));
+        wrap.appendChild(b);
+      }
+    }
+
+    async function loadDayIntoEditor(day) {
+      state.editingDay = day;
+      state.pendingDeleteCreatorPhotos = [];
+      renderCreatorDayPills();
+
+      const data = state.days[day] || getDefaultDay(day);
+      $("editingDayHeading").textContent = `Editando Día ${day} (${day} de diciembre)`;
+      $("edTitle").value = data.title || "";
+      $("edMessage").value = data.message || "";
+      $("edActivity").value = data.activity || "";
+      $("edLinkUrl").value = data.linkUrl || "";
+      $("edLinkLabel").value = data.linkLabel || "";
+      $("daySaveStatus").textContent = "";
+      $("daySaveStatus").className = "save-status";
+
+      state.editingCreatorPhotos = (data.creatorPhotos || []).map((p) => ({ ...p }));
+      await renderCreatorPhotosEditor();
+    }
+
+    async function renderCreatorPhotosEditor() {
+      const list = $("creatorPhotosList");
+      list.innerHTML = "";
+      for (let i = 0; i < state.editingCreatorPhotos.length; i++) {
+        const ph = state.editingCreatorPhotos[i];
+        const url = ph.dataUrl || await fetchMediaDataUrl(ph);
+        if (url) ph.dataUrl = url;
+
+        const row = document.createElement("div");
+        row.className = "creator-photo-row";
+        row.innerHTML = `
+          <div class="creator-photo-preview">
+            <img src="${url || ""}" alt="Vista previa" />
+            <div style="flex:1;">
+              <input type="text" placeholder="Pie de foto opcional..." value="${escapeHtml(ph.caption || "")}" />
+            </div>
+            <button class="btn btn-danger btn-sm">🗑️</button>
+          </div>
+        `;
+        row.querySelector("input").addEventListener("input", (e) => {
+          ph.caption = e.target.value;
+        });
+        row.querySelector("button").addEventListener("click", () => {
+          if (!ph.isNew) {
+            state.pendingDeleteCreatorPhotos = state.pendingDeleteCreatorPhotos || [];
+            state.pendingDeleteCreatorPhotos.push({ id: ph.id, chunksCount: ph.chunksCount });
+          }
+          state.editingCreatorPhotos.splice(i, 1);
+          renderCreatorPhotosEditor();
+        });
+        list.appendChild(row);
+      }
+    }
+
+    $("addCreatorPhotoBtn").addEventListener("click", () => {
+      if (state.editingCreatorPhotos.length >= 4) {
+        showToast("⚠️ Máximo 4 fotos por día.");
+        return;
+      }
+      $("creatorPhotoInput").click();
+    });
+
+    $("creatorPhotoInput").addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      e.target.value = "";
+      for (const f of files) {
+        if (state.editingCreatorPhotos.length >= 4) {
+          showToast("⚠️ Máximo 4 fotos por día.");
+          break;
+        }
+        try {
+          const comp = await compressImage(f, 1080, 0.78);
+          state.editingCreatorPhotos.push({
+            id: uid("cph"),
+            caption: "",
+            mime: comp.mime,
+            size: comp.size,
+            dataUrl: comp.dataUrl,
+            isNew: true
+          });
+        } catch (err) {
+          showToast("❌ Error al cargar foto: " + err.message);
+        }
+      }
+      await renderCreatorPhotosEditor();
+    });
+
+    function getEditorDraftDayData() {
+      return {
+        day: state.editingDay,
+        title: $("edTitle").value.trim() || `Día ${state.editingDay}`,
+        message: $("edMessage").value,
+        activity: $("edActivity").value,
+        linkUrl: $("edLinkUrl").value.trim(),
+        linkLabel: $("edLinkLabel").value.trim(),
+        creatorPhotos: state.editingCreatorPhotos
+      };
+    }
+
+    $("previewDayBtn").addEventListener("click", () => {
+      openDayModal(state.editingDay, true);
+    });
+
+    $("saveDayBtn").addEventListener("click", async () => {
+      const day = state.editingDay;
+      const btn = $("saveDayBtn");
+      const status = $("daySaveStatus");
+      btn.disabled = true;
+      btn.textContent = "⏳ Guardando en la nube...";
+      status.className = "save-status";
+      status.textContent = "Sincronizando con Firebase...";
+
+      try {
+        const photosMeta = [];
+        for (const ph of state.editingCreatorPhotos) {
+          if (ph.isNew && ph.dataUrl) {
+            const chunksCount = await uploadMediaChunks(ph.id, ph.dataUrl, ph.mime, (c, t) => {
+              status.textContent = `Subiendo foto (${c}/${t})...`;
+            });
+            photosMeta.push({
+              id: ph.id,
+              caption: ph.caption || "",
+              mime: ph.mime,
+              size: ph.size,
+              chunksCount
+            });
+            ph.isNew = false;
+            ph.chunksCount = chunksCount;
+          } else {
+            photosMeta.push({
+              id: ph.id,
+              caption: ph.caption || "",
+              mime: ph.mime || "image/jpeg",
+              size: ph.size || 0,
+              chunksCount: ph.chunksCount || 1
+            });
+          }
+        }
+
+        const payload = {
+          day,
+          title: $("edTitle").value.trim() || `Día ${day}`,
+          message: $("edMessage").value,
+          activity: $("edActivity").value,
+          linkUrl: $("edLinkUrl").value.trim(),
+          linkLabel: $("edLinkLabel").value.trim(),
+          creatorPhotos: photosMeta,
+          updatedAt: Date.now()
+        };
+
+        await setDoc(doc(db, "advent_days", `day_${day}`), payload);
+
+        // Verify write on cloud
+        const verifySnap = await getDoc(doc(db, "advent_days", `day_${day}`));
+        if (!verifySnap.exists()) throw new Error("No se pudo verificar el guardado en el servidor.");
+
+        for (const del of (state.pendingDeleteCreatorPhotos || [])) {
+          await deleteMediaChunks(del.id, del.chunksCount);
+        }
+        state.pendingDeleteCreatorPhotos = [];
+
+        state.days[day] = payload;
+        saveLocalCache();
+        renderCalendarGrid();
+        renderCreatorDayPills();
+        updateCreatorCloudSummary();
+
+        status.className = "save-status ok";
+        status.textContent = `✅ Día ${day} guardado en la nube y verificado (${formatTimeNow()})`;
+        showToast(`✅ Día ${day} guardado en la nube`);
+      } catch (err) {
+        console.error(err);
+        status.className = "save-status err";
+        status.textContent = `❌ Error al guardar: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar cambios del día";
+      }
+    });
+
+    // =====================================================
+    // 13. CREATOR DIARY & PDF EXPORT
+    // =====================================================
+    $("pdfMode").addEventListener("change", () => {
+      const custom = $("pdfMode").value === "custom";
+      $("pdfFromWrap").classList.toggle("hidden", !custom);
+      $("pdfToWrap").classList.toggle("hidden", !custom);
+      renderCreatorDiary();
+    });
+    $("pdfFrom").addEventListener("change", renderCreatorDiary);
+    $("pdfTo").addEventListener("change", renderCreatorDiary);
+
+    function getSelectedDiaryRange() {
+      const mode = $("pdfMode").value;
+      if (mode === "all") return [1, 24];
+      if (mode === "untilToday") {
+        const maxU = getHighestUnlockedDay();
+        return [1, Math.max(1, maxU)];
+      }
+      const from = Math.min(24, Math.max(1, Number($("pdfFrom").value) || 1));
+      const to = Math.min(24, Math.max(from, Number($("pdfTo").value) || 24));
+      return [from, to];
+    }
+
+    async function renderCreatorDiary() {
+      const [from, to] = getSelectedDiaryRange();
+      const list = $("creatorDiaryList");
+      list.innerHTML = "";
+      let count = 0;
+
+      for (let d = from; d <= to; d++) {
+        const dayData = state.days[d];
+        const entry = state.entries[d];
+        const hasAnything = (dayData.updatedAt > 0) || (entry.updatedAt > 0) || d === 1;
+        if (!hasAnything) continue;
+        count++;
+
+        const card = document.createElement("div");
+        card.className = "memory-card";
+        card.innerHTML = `
+          <div class="memory-head">
+            <span class="memory-day-pill">Día ${d} · ${escapeHtml(dayData.title)}</span>
+            <span>${entry.completed ? "✅ Cumplido" : "⏳ Pendiente"}</span>
+          </div>
+          <div class="hint" style="margin-bottom:8px;white-space:pre-wrap;"><strong>Tu mensaje:</strong> ${escapeHtml(dayData.message || "")}</div>
+          <div class="letter-box" style="margin-bottom:10px;"><strong>Recuerdo de ${escapeHtml(state.config.recipientName || "ella")}:</strong>\n${escapeHtml(entry.note?.trim() || "(Aún sin texto escrito)")}</div>
+          <div class="media-list" id="cdMedia_${d}"></div>
+        `;
+        list.appendChild(card);
+
+        const mediaBox = card.querySelector(`#cdMedia_${d}`);
+        if (entry.media?.length) {
+          for (const m of entry.media) {
+            const url = await fetchMediaDataUrl(m);
+            if (!url) continue;
+            mediaBox.appendChild(buildMediaDisplayNode(m, url, false, null, true));
+          }
+        }
+      }
+
+      if (!count) {
+        list.innerHTML = `<div class="empty-box">No hay días guardados en el rango seleccionado.</div>`;
+      }
+    }
+
+    async function loadJsPdf() {
+      if (window.jspdf?.jsPDF) return window.jspdf.jsPDF;
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js";
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("No se pudo cargar el generador PDF."));
+        document.head.appendChild(s);
+      });
+      return window.jspdf.jsPDF;
+    }
+
+    $("downloadPdfBtn").addEventListener("click", async () => {
+      const btn = $("downloadPdfBtn");
+      const status = $("pdfStatus");
+      btn.disabled = true;
+      status.className = "save-status";
+      status.textContent = "⏳ Armado del Diario en PDF (incluyendo fotos)...";
+
+      try {
+        const jsPDF = await loadJsPdf();
+        const [from, to] = getSelectedDiaryRange();
+        const pdf = new jsPDF({ unit: "mm", format: "letter" });
+        const pageW = pdf.internal.pageSize.getWidth();
+        const pageH = pdf.internal.pageSize.getHeight();
+        const margin = 18;
+        const maxW = pageW - margin * 2;
+
+        // Cover page
+        pdf.setFillColor(24, 11, 19);
+        pdf.rect(0, 0, pageW, pageH, "F");
+        pdf.setDrawColor(231, 194, 125);
+        pdf.setLineWidth(0.7);
+        pdf.rect(12, 12, pageW - 24, pageH - 24);
+        pdf.setTextColor(246, 220, 164);
+        pdf.setFont("times", "bold");
+        pdf.setFontSize(28);
+        pdf.text(state.config.title || "Nuestro Adviento 2026", pageW / 2, 105, { align: "center", maxWidth: maxW });
+        pdf.setFont("times", "italic");
+        pdf.setFontSize(14);
+        pdf.setTextColor(251, 244, 234);
+        pdf.text(`Diario de recuerdos · Días ${from} al ${to}`, pageW / 2, 122, { align: "center" });
+        pdf.setFontSize(12);
+        pdf.text(state.config.signature || "", pageW / 2, 140, { align: "center" });
+
+        for (let d = from; d <= to; d++) {
+          const dayData = state.days[d];
+          const entry = state.entries[d];
+          pdf.addPage();
+          let y = 20;
+
+          const ensureSpace = (needed) => {
+            if (y + needed > pageH - 18) {
+              pdf.addPage();
+              y = 20;
+            }
+          };
+
+          pdf.setTextColor(145, 29, 51);
+          pdf.setFont("times", "bold");
+          pdf.setFontSize(18);
+          pdf.text(`Día ${d} · ${dayData.title || ""}`, margin, y);
+          y += 8;
+
+          pdf.setDrawColor(220, 190, 130);
+          pdf.line(margin, y, pageW - margin, y);
+          y += 8;
+
+          pdf.setTextColor(45, 35, 40);
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(10);
+          pdf.text("Mensaje del día:", margin, y);
+          y += 5;
+
+          pdf.setFont("helvetica", "normal");
+          const msgLines = pdf.splitTextToSize(dayData.message || "", maxW);
+          for (const line of msgLines) {
+            ensureSpace(6);
+            pdf.text(line, margin, y);
+            y += 5.2;
+          }
+          y += 4;
+
+          if (dayData.activity?.trim()) {
+            ensureSpace(12);
+            pdf.setFont("helvetica", "bold");
+            pdf.text("Actividad / reto:", margin, y);
+            y += 5;
+            pdf.setFont("helvetica", "normal");
+            const actLines = pdf.splitTextToSize(dayData.activity, maxW);
+            for (const line of actLines) {
+              ensureSpace(6);
+              pdf.text(line, margin, y);
+              y += 5.2;
+            }
+            y += 4;
+          }
+
+          // Creator photos
+          for (const ph of (dayData.creatorPhotos || [])) {
+            const url = await fetchMediaDataUrl(ph);
+            if (!url || !url.startsWith("data:image")) continue;
+            ensureSpace(68);
+            try {
+              pdf.addImage(url, "JPEG", margin, y, 75, 56);
+              if (ph.caption) {
+                pdf.setFont("helvetica", "italic");
+                pdf.setFontSize(9);
+                pdf.text(ph.caption, margin, y + 61, { maxWidth: 75 });
+              }
+              y += 66;
+            } catch (_) {}
+          }
+
+          // Her entry
+          ensureSpace(18);
+          pdf.setTextColor(30, 77, 58);
+          pdf.setFont("helvetica", "bold");
+          pdf.setFontSize(11);
+          pdf.text(
+            `Recuerdo de ${state.config.recipientName || "ella"} ${entry.completed ? "(Actividad cumplida)" : ""}`,
+            margin, y
+          );
+          y += 6;
+
+          pdf.setTextColor(35, 35, 35);
+          pdf.setFont("helvetica", "normal");
+          pdf.setFontSize(10);
+          const noteLines = pdf.splitTextToSize(entry.note?.trim() || "(Sin texto escrito)", maxW);
+          for (const line of noteLines) {
+            ensureSpace(6);
+            pdf.text(line, margin, y);
+            y += 5.2;
+          }
+          y += 5;
+
+          // Her photos & audio/video mentions
+          for (const m of (entry.media || [])) {
+            if (m.type === "photo") {
+              const url = await fetchMediaDataUrl(m);
+              if (!url || !url.startsWith("data:image")) continue;
+              ensureSpace(66);
+              try {
+                pdf.addImage(url, "JPEG", margin, y, 75, 56);
+                y += 62;
+              } catch (_) {}
+            } else {
+              ensureSpace(8);
+              pdf.setFont("helvetica", "italic");
+              pdf.setFontSize(9);
+              pdf.text(`[Adjunto guardado en la nube: ${m.name}]`, margin, y);
+              y += 6;
+            }
+          }
+        }
+
+        pdf.save(`Diario_Adviento_2026_Dias_${from}_al_${to}.pdf`);
+        status.className = "save-status ok";
+        status.textContent = "✅ Diario en PDF descargado.";
+      } catch (err) {
+        console.error(err);
+        status.className = "save-status err";
+        status.textContent = `❌ ${err.message} Puedes usar el botón de Imprimir / Guardar PDF.`;
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    $("printDiaryBtn").addEventListener("click", async () => {
+      const [from, to] = getSelectedDiaryRange();
+      let sections = "";
+      for (let d = from; d <= to; d++) {
+        const dayData = state.days[d];
+        const entry = state.entries[d];
+        let imgsHtml = "";
+        for (const ph of (dayData.creatorPhotos || [])) {
+          const url = await fetchMediaDataUrl(ph);
+          if (url) imgsHtml += `<figure style="display:inline-block;margin:6px;"><img src="${url}" style="max-width:210px;border-radius:8px;"/><figcaption style="font-size:12px;color:#555;">${escapeHtml(ph.caption || "")}</figcaption></figure>`;
+        }
+        for (const m of (entry.media || [])) {
+          if (m.type === "photo") {
+            const url = await fetchMediaDataUrl(m);
+            if (url) imgsHtml += `<figure style="display:inline-block;margin:6px;"><img src="${url}" style="max-width:210px;border-radius:8px;"/></figure>`;
+          }
+        }
+        sections += `
+          <article style="page-break-inside:avoid;border-bottom:1px solid #ddd;padding:16px 0;">
+            <h2 style="color:#8f1d32;margin:0 0 6px;">Día ${d} · ${escapeHtml(dayData.title)}</h2>
+            <p style="white-space:pre-wrap;">${escapeHtml(dayData.message)}</p>
+            ${dayData.activity ? `<p><strong>Actividad:</strong> ${escapeHtml(dayData.activity)}</p>` : ""}
+            <div style="background:#f9f4ef;padding:12px;border-radius:10px;margin-top:8px;">
+              <strong>Recuerdo de ${escapeHtml(state.config.recipientName || "ella")} ${entry.completed ? "✅" : ""}:</strong>
+              <p style="white-space:pre-wrap;margin:6px 0 0;">${escapeHtml(entry.note?.trim() || "(Sin texto)")}</p>
+            </div>
+            <div>${imgsHtml}</div>
+          </article>
+        `;
+      }
+      const win = window.open("", "_blank");
+      if (!win) { showToast("⚠️ Permite ventanas emergentes para imprimir el diario."); return; }
+      win.document.write(`
+        <!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Diario de Adviento 2026</title>
+        <style>body{font-family:Georgia,serif;max-width:740px;margin:24px auto;padding:0 16px;color:#222;line-height:1.55;}</style>
+        </head><body>
+        <h1 style="text-align:center;color:#8f1d32;">${escapeHtml(state.config.title)}</h1>
+        <p style="text-align:center;color:#666;">Días ${from} al ${to} · ${escapeHtml(state.config.signature)}</p>
+        ${sections}
+        <script>window.onload=()=>window.print();<\/script>
+        </body></html>
+      `);
+      win.document.close();
+    });
+
+    // =====================================================
+    // 14. SETTINGS, ICS REMINDER & JSON BACKUP
+    // =====================================================
+    function loadSettingsIntoForm() {
+      $("setTitle").value = state.config.title || "";
+      $("setSubtitle").value = state.config.subtitle || "";
+      $("setRecipient").value = state.config.recipientName || "";
+      $("setSignature").value = state.config.signature || "";
+      $("setPin").value = state.config.pin || "2412";
+      $("settingsSaveStatus").textContent = "";
+    }
+
+    $("saveSettingsBtn").addEventListener("click", async () => {
+      const btn = $("saveSettingsBtn");
+      const status = $("settingsSaveStatus");
+      btn.disabled = true;
+      btn.textContent = "⏳ Guardando...";
+      try {
+        const payload = {
+          title: $("setTitle").value.trim() || DEFAULT_CONFIG.title,
+          subtitle: $("setSubtitle").value.trim() || DEFAULT_CONFIG.subtitle,
+          recipientName: $("setRecipient").value.trim() || "Mi amor",
+          signature: $("setSignature").value.trim() || "Con todo mi amor",
+          pin: $("setPin").value.trim() || "2412",
+          updatedAt: Date.now()
+        };
+        await setDoc(doc(db, "advent_config", "main"), payload);
+        state.config = payload;
+        saveLocalCache();
+        renderTexts();
+        status.className = "save-status ok";
+        status.textContent = `✅ Ajustes guardados en la nube (${formatTimeNow()})`;
+        showToast("✅ Ajustes actualizados");
+      } catch (err) {
+        status.className = "save-status err";
+        status.textContent = `❌ Error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Guardar ajustes";
+      }
+    });
+
+    $("downloadIcsBtn").addEventListener("click", () => {
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Adviento2026//ES",
+        "BEGIN:VEVENT",
+        "UID:adviento-2026-reminder@local",
+        "DTSTAMP:20261130T180000",
+        "DTSTART:20261201T180000",
+        "DTEND:20261201T182000",
+        "RRULE:FREQ=DAILY;COUNT=23",
+        "SUMMARY:🎄 Preparar siguiente día del Calendario de Adviento",
+        "DESCRIPTION:Entra al Modo Creador para escribir el mensaje, reto y fotos del día siguiente antes de medianoche.",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT10M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:Recordatorio Calendario de Adviento",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "recordatorio-adviento-2026.ics";
+      a.click();
+      showToast("📅 Recordatorio descargado. Ábrelo para agregarlo a tu calendario.");
+    });
+
+    $("exportJsonBtn").addEventListener("click", () => {
+      const data = {
+        exportedAt: new Date().toISOString(),
+        config: state.config,
+        days: state.days,
+        entries: state.entries
+      };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `respaldo-adviento-2026-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("📦 Respaldo JSON descargado.");
+    });
+
+    $("importJsonBtn").addEventListener("click", () => $("importJsonInput").click());
+    $("importJsonInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (parsed.config) {
+          await setDoc(doc(db, "advent_config", "main"), { ...parsed.config, updatedAt: Date.now() });
+        }
+        if (parsed.days) {
+          for (let d = 1; d <= 24; d++) {
+            if (parsed.days[d] && (parsed.days[d].updatedAt || 0) > 0) {
+              await setDoc(doc(db, "advent_days", `day_${d}`), { ...parsed.days[d], day: d });
+            }
+          }
+        }
+        if (parsed.entries) {
+          for (let d = 1; d <= 24; d++) {
+            if (parsed.entries[d] && (parsed.entries[d].updatedAt || 0) > 0) {
+              await setDoc(doc(db, "advent_entries", `entry_${d}`), { ...parsed.entries[d], day: d });
+            }
+          }
+        }
+        showToast("✅ Respaldo restaurado en la nube.");
+        await manualCloudRefresh();
+      } catch (err) {
+        showToast("❌ Archivo JSON inválido: " + err.message);
+      }
+    });
+
+    // =====================================================
+    // 15. MAIN NAVIGATION & STARTUP
+    // =====================================================
+    $("openCalendarBtn").addEventListener("click", () => {
+      $("coverScreen").classList.add("hidden");
+      music.start();
+    });
+
+    $("musicToggleBtn").addEventListener("click", () => music.toggle());
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeTab = btn.dataset.tab;
+        $("calendarView").classList.toggle("hidden", state.activeTab !== "calendar");
+        $("memoriesView").classList.toggle("hidden", state.activeTab !== "memories");
+        if (state.activeTab === "memories") renderMemoriesView();
+      });
+    });
+
+    // Init
+    initSnow();
+    renderAll();
+    setInterval(renderCountdown, 1000);
+    startCloudSync();
+  </script>
+</body>
+</html>
